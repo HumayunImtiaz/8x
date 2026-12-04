@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   createSupabaseBrowserClient,
@@ -9,7 +8,6 @@ import {
 } from "@/lib/supabase/client";
 
 export function AuthControls() {
-  const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
   const [error, setError] = useState("");
 
@@ -35,7 +33,6 @@ export function AuthControls() {
       const { error: signOutError } = await createSupabaseBrowserClient().auth.signOut();
       if (signOutError) throw signOutError;
       setEmail(null);
-      router.refresh();
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not sign out.");
     }

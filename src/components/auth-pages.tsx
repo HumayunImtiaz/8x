@@ -375,7 +375,6 @@ function AuthForm({ mode }: { mode: AuthMode }) {
         if (data.session) {
           setAuthenticatedOnboarding(true);
           setPreviewOnboarding(true);
-          router.refresh();
         } else {
           setFeedback({ type: "info", text: "Account created. Check your email to confirm your address before signing in." });
         }
@@ -384,7 +383,6 @@ function AuthForm({ mode }: { mode: AuthMode }) {
         if (error) throw error;
         setFeedback({ type: "info", text: "Your password has been updated. You can now sign in with your new password." });
         setIsRecovery(false);
-        router.refresh();
       } else if (isReset) {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset-password?recovery=1")}`,
@@ -396,7 +394,6 @@ function AuthForm({ mode }: { mode: AuthMode }) {
         if (error) throw error;
         setAuthenticatedOnboarding(true);
         setPreviewOnboarding(true);
-        router.refresh();
       }
     } catch (reason) {
       setFeedback({

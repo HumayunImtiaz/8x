@@ -18,8 +18,6 @@ function releaseActiveCandidate() {
 
   activeCandidate.video.autoplay = false;
   activeCandidate.video.pause();
-  activeCandidate.video.removeAttribute("src");
-  activeCandidate.video.load();
   activeCandidate = null;
 }
 
@@ -42,7 +40,13 @@ function syncActiveCandidate() {
   activeCandidate = nextCandidate;
   nextCandidate.video.autoplay = nextCandidate.autoPlay;
   nextCandidate.video.preload = "metadata";
-  nextCandidate.video.src = nextCandidate.src;
+  if (nextCandidate.video.dataset.loadedSrc !== nextCandidate.src) {
+    nextCandidate.video.src = nextCandidate.src;
+    nextCandidate.video.dataset.loadedSrc = nextCandidate.src;
+  }
+  if (nextCandidate.autoPlay) {
+    void nextCandidate.video.play().catch(() => undefined);
+  }
 }
 
 type LazyVideoProps = Omit<
@@ -118,6 +122,10 @@ export function LazyVideo({
       candidates.delete(video);
       if (candidateRef.current === candidate) candidateRef.current = null;
       if (activeCandidate === candidate) releaseActiveCandidate();
+      video.pause();
+      video.removeAttribute("src");
+      delete video.dataset.loadedSrc;
+      video.load();
       syncActiveCandidate();
     };
   }, [autoPlay, priority, src]);
