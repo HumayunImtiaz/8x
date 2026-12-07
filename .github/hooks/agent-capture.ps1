@@ -11,7 +11,7 @@ function Get-Field {
     }
 
     return $null
-}
+}     
 
 function Get-MessageText {
     param($Value)
@@ -108,7 +108,7 @@ $repoRoot = (Get-Location).Path
 $logDirectory = Join-Path $repoRoot ".agent-logs"
 $sha256 = [System.Security.Cryptography.SHA256]::Create()
 $repoHash = [BitConverter]::ToString($sha256.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($repoRoot))).Replace("-", "")
-$sha256.Dispose()
+$sha256.Dispose()   
 $repoKey = $repoHash.Substring(0, 16)
 $stateDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ("8x-agent-capture\" + $repoKey)
 [System.IO.Directory]::CreateDirectory($logDirectory) | Out-Null
